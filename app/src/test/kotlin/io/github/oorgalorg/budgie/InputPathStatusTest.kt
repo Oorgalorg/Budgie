@@ -61,7 +61,8 @@ class InputPathStatusTest {
         val manifest = File("src/main/AndroidManifest.xml").readText()
         val service = manifest.substringAfter("android:name=\".VoiceInputMethodService\"")
             .substringBefore("</service>")
-        assertTrue(service.contains("android:icon=\"@drawable/ic_ime_budgie\""))
+        assertTrue(service.contains("android:icon=\"\${appIcon}\""))
+        assertTrue(service.contains("android:label=\"\${appLabel}\""))
         val icon = File("src/main/res/drawable/ic_ime_budgie.xml").readText()
         assertTrue(icon.contains("android:width=\"24dp\""))
         val fills = Regex("""android:fillColor="([^"]+)"""").findAll(icon).map { it.groupValues[1] }.toList()
@@ -70,5 +71,11 @@ class InputPathStatusTest {
         assertFalse(icon.contains("M0,0h108v108h-108z"))
         assertFalse(icon.contains("M0,0h24v24h-24z"))
         assertFalse(File("src/testApp/res/drawable/ic_ime_budgie.xml").exists())
+        assertEquals(
+            "Budgie Test",
+            File("src/testApp/res/values/strings.xml").readText()
+                .substringAfter("name=\"app_name\">")
+                .substringBefore("</string>"),
+        )
     }
 }

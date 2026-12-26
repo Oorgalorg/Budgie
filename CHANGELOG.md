@@ -4,6 +4,9 @@ All notable changes. Budgie starts at 1.4.0, based on [evilknivel/phone-whisper]
 
 ## [Unreleased]
 
+### Fixed
+- Budgie Test pull request APKs now show **Budgie Test** in Android keyboard settings, with the full-colored launcher icon. The keyboard switcher under the keyboard still shows the white parrot.
+
 ## 2.2.0-beta.2 – 2026-12-26
 
 This is a beta of 2.2.0.
