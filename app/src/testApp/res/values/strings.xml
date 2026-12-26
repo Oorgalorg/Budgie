@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Pull request APK only: IME subtype label and in-app name match the launcher. -->
-    <string name="app_name">Budgie Test</string>
-</resources>

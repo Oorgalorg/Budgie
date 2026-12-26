@@ -54,7 +54,7 @@ class InputPathStatusTest {
         val xml = File("src/main/res/xml/voice_input_method.xml").readText()
         assertTrue(xml.contains("android:imeSubtypeMode=\"voice\""))
         assertTrue(xml.contains("android:isAuxiliary=\"true\""))
-        assertTrue(xml.contains("android:label=\"@string/app_name\""))
+        assertTrue(xml.contains("android:label=\"@string/ime_subtype_label\""))
         assertTrue(xml.contains("android:icon=\"@drawable/ic_ime_budgie\""))
         assertFalse(xml.contains("imeSubtypeMode=\"keyboard\""))
         assertFalse(xml.contains("Keyboard voice typing"))
@@ -71,11 +71,7 @@ class InputPathStatusTest {
         assertFalse(icon.contains("M0,0h108v108h-108z"))
         assertFalse(icon.contains("M0,0h24v24h-24z"))
         assertFalse(File("src/testApp/res/drawable/ic_ime_budgie.xml").exists())
-        assertEquals(
-            "Budgie Test",
-            File("src/testApp/res/values/strings.xml").readText()
-                .substringAfter("name=\"app_name\">")
-                .substringBefore("</string>"),
-        )
+        val gradle = File("build.gradle.kts").readText()
+        assertTrue(gradle.contains("""resValue("string", "ime_subtype_label", if (testBuild) "Budgie Test" else "Budgie")"""))
     }
 }

@@ -6,7 +6,7 @@
     <!-- Subtype icon: keyboard switcher under the keyboard. Settings list uses the service icon in the manifest. -->
     <subtype
         android:icon="@drawable/ic_ime_budgie"
-        android:label="@string/app_name"
+        android:label="@string/ime_subtype_label"
         android:imeSubtypeLocale=""
         android:imeSubtypeMode="voice"
         android:isAuxiliary="true"
